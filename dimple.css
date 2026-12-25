@@ -1,0 +1,739 @@
+@property --dimple-tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffb238;
+}
+
+:root {
+  color-scheme: dark;
+  --dimple-tint: #ffb238;
+  --headroom: 44px;
+  --bar-height: 68px;
+  --bar-radius: 28px;
+  --drop-x: 83px;
+  --drop-size: 45px;
+
+  --stage-bg: #070708;
+  --text-primary: #f5f5f7;
+  --text-secondary: rgba(245, 245, 247, 0.54);
+  --text-muted: rgba(245, 245, 247, 0.34);
+
+  --pill-bg: rgba(255, 255, 255, 0.04);
+  --pill-border: rgba(255, 255, 255, 0.12);
+
+  --glass-top: rgba(30, 30, 36, 0.78);
+  --glass-bottom: rgba(14, 14, 18, 0.88);
+  --glass-outline: rgba(255, 255, 255, 0.085);
+  --glass-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.84),
+    0 8px 20px -8px rgba(0, 0, 0, 0.6);
+
+  --rim-edge: rgba(255, 255, 255, 0);
+  --rim-peak: rgba(255, 255, 255, 0.16);
+  --rim-mid: rgba(255, 255, 255, 0.14);
+  --rim-tint-alpha: 0.92;
+  --bottom-rim-alpha: 0.42;
+
+  --stage-glow-alpha: 15%;
+  --bar-ambient-alpha: 20%;
+  --inner-glow-alpha: 26%;
+
+  --icon-idle: rgba(245, 245, 247, 0.52);
+  --icon-hover: rgba(245, 245, 247, 0.9);
+  --label-color: var(--dimple-tint);
+
+  --drop-halo-opacity: 0.55;
+  --drop-shadow-dark: rgba(0, 0, 0, 0.52);
+  --drop-ink: #090a0d;
+
+  --toggle-bg: rgba(255, 255, 255, 0.055);
+  --toggle-border: rgba(255, 255, 255, 0.11);
+  --toggle-hover: rgba(255, 255, 255, 0.11);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, monospace;
+
+  transition: --dimple-tint 380ms ease;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --stage-bg: #f3f3f6;
+  --text-primary: #141418;
+  --text-secondary: rgba(20, 20, 24, 0.58);
+  --text-muted: rgba(20, 20, 24, 0.4);
+
+  --pill-bg: rgba(255, 255, 255, 0.78);
+  --pill-border: rgba(20, 20, 24, 0.1);
+
+  --glass-top: rgba(255, 255, 255, 0.88);
+  --glass-bottom: rgba(242, 243, 247, 0.82);
+  --glass-outline: rgba(20, 20, 24, 0.11);
+  --glass-shadow:
+    0 22px 54px -20px rgba(15, 18, 28, 0.22),
+    0 8px 20px -10px rgba(15, 18, 28, 0.12);
+
+  --rim-edge: rgba(255, 255, 255, 0);
+  --rim-peak: rgba(255, 255, 255, 0.94);
+  --rim-mid: rgba(255, 255, 255, 0.82);
+  --rim-tint-alpha: 0.76;
+  --bottom-rim-alpha: 0.36;
+
+  --stage-glow-alpha: 20%;
+  --bar-ambient-alpha: 24%;
+  --inner-glow-alpha: 22%;
+
+  --icon-idle: rgba(20, 20, 24, 0.48);
+  --icon-hover: rgba(20, 20, 24, 0.9);
+  --label-color: color-mix(in oklab, var(--dimple-tint) 74%, #111116);
+
+  --drop-halo-opacity: 0.36;
+  --drop-shadow-dark: rgba(15, 18, 28, 0.24);
+  --drop-ink: #090a0d;
+
+  --toggle-bg: rgba(255, 255, 255, 0.76);
+  --toggle-border: rgba(20, 20, 24, 0.12);
+  --toggle-hover: rgba(255, 255, 255, 0.98);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  position: relative;
+  min-height: 100svh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--stage-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+/* Subtle full-stage ambient glow tinted by --dimple-tint */
+.stage-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 56% 42% at 50% 66%,
+      color-mix(in srgb, var(--dimple-tint) var(--stage-glow-alpha), transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 34% 26% at 50% 34%,
+      color-mix(in srgb, var(--dimple-tint) calc(var(--stage-glow-alpha) * 0.45), transparent),
+      transparent 70%
+    );
+}
+
+/* Floating theme toggle */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--toggle-border);
+  background: var(--toggle-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 160ms ease;
+}
+
+.theme-toggle:hover {
+  background: var(--toggle-hover);
+  color: var(--text-primary);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--dimple-tint);
+  outline-offset: 3px;
+}
+
+.theme-icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-theme="dark"] .theme-icon--sun {
+  display: block;
+}
+:root[data-theme="dark"] .theme-icon--moon {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-icon--sun {
+  display: none;
+}
+:root[data-theme="light"] .theme-icon--moon {
+  display: block;
+}
+
+/* Main centered showcase stage */
+.stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(44px, 7vh, 72px);
+  padding: 32px clamp(16px, 4vw, 32px);
+}
+
+/* Centered hero readout with smooth dual-layer cross-fade */
+.hero {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+}
+
+.hero-stage {
+  display: grid;
+  place-items: center;
+}
+
+.hero-layer {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 10px, 0) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-layer.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+.hero-layer.is-exiting {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(0.985);
+  filter: blur(4px);
+}
+
+.hero-pill {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dimple-tint);
+  box-shadow:
+    0 0 10px color-mix(in srgb, var(--dimple-tint) 90%, transparent),
+    0 0 22px color-mix(in srgb, var(--dimple-tint) 55%, transparent);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+}
+
+/* Tab bar container */
+.dimple-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--headroom);
+}
+
+.dimple {
+  position: relative;
+  width: min(100%, 560px);
+  height: var(--bar-height);
+  transition: --dimple-tint 380ms ease;
+  isolation: isolate;
+}
+
+/* Soft ambient tint glow underneath & around the bar */
+.dimple-ambient {
+  position: absolute;
+  inset: 6px 12px -12px;
+  border-radius: var(--bar-radius);
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 42% 110% at var(--drop-x) 42%,
+    color-mix(in srgb, var(--dimple-tint) var(--bar-ambient-alpha), transparent),
+    transparent 74%
+  );
+  filter: blur(18px);
+  opacity: 0.9;
+}
+
+/* Clipped frosted glass surface sharing the exact dynamic SVG path */
+.dimple-surface {
+  position: absolute;
+  top: calc(var(--headroom) * -1);
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--headroom));
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--glass-top) 0%, var(--glass-bottom) 100%);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  clip-path: url(#dimple-clip);
+  will-change: clip-path;
+}
+
+/* Drop shadow wrapper so the clipped bar casts a soft diffused shadow */
+.dimple::before {
+  content: "";
+  position: absolute;
+  inset: 4px 2px -2px;
+  border-radius: var(--bar-radius);
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: var(--glass-shadow);
+}
+
+/* Inner caustic reflection sitting inside the glass directly below the dip */
+.dimple-inner-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      108px 66px at var(--drop-x) calc(var(--headroom) + 16px),
+      color-mix(in srgb, var(--dimple-tint) var(--inner-glow-alpha), transparent),
+      transparent 74%
+    ),
+    radial-gradient(
+      160px 66px at var(--drop-x) calc(var(--headroom) + 46px),
+      color-mix(in srgb, var(--dimple-tint) calc(var(--inner-glow-alpha) * 0.36), transparent),
+      transparent 78%
+    ),
+    radial-gradient(
+      120px 26px at var(--drop-x) calc(var(--headroom) + var(--bar-height)),
+      color-mix(in srgb, var(--dimple-tint) calc(var(--inner-glow-alpha) * 0.55), transparent),
+      transparent 72%
+    );
+}
+
+.dimple-surface-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+}
+
+:root[data-theme="light"] .dimple-surface-sheen {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(15, 18, 28, 0.05) 100%
+  );
+}
+
+/* Shared inline SVG overlay for dynamic clipPath, subtle border & specular rim */
+.dimple-svg {
+  position: absolute;
+  top: calc(var(--headroom) * -1);
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--headroom));
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.dimple-outline {
+  fill: none;
+  stroke: var(--glass-outline);
+  stroke-width: 1;
+}
+
+.dimple-rim {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dimple-rim-glow {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.38;
+  filter: blur(2.2px);
+}
+
+.dimple-rim-tint {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dimple-bottom-rim {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rim-stop-edge {
+  stop-color: var(--rim-edge);
+}
+
+.rim-stop-peak {
+  stop-color: var(--rim-peak);
+}
+
+.rim-stop-mid {
+  stop-color: var(--rim-mid);
+}
+
+.rim-tint-edge {
+  stop-color: var(--dimple-tint);
+  stop-opacity: 0;
+}
+
+.rim-tint-soft {
+  stop-color: var(--dimple-tint);
+  stop-opacity: calc(var(--rim-tint-alpha) * 0.34);
+}
+
+.rim-tint-core {
+  stop-color: var(--dimple-tint);
+  stop-opacity: var(--rim-tint-alpha);
+}
+
+.bottom-tint-edge {
+  stop-color: var(--dimple-tint);
+  stop-opacity: 0;
+}
+
+.bottom-tint-core {
+  stop-color: var(--dimple-tint);
+  stop-opacity: var(--bottom-rim-alpha);
+}
+
+/* Crisp, jewel-toned liquid droplet (strictly layered so glows never blur icon) */
+.dimple-drop {
+  position: absolute;
+  top: calc(var(--headroom) * -1);
+  left: 0;
+  width: var(--drop-size);
+  height: var(--drop-size);
+  margin-left: calc(var(--drop-size) * -0.5);
+  margin-top: calc(var(--drop-size) * -0.5);
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Soft external glow halo strictly behind the bead */
+.dimple-drop-halo {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 50% 54%,
+    color-mix(in srgb, var(--dimple-tint) 68%, transparent) 0%,
+    color-mix(in srgb, var(--dimple-tint) 24%, transparent) 48%,
+    transparent 74%
+  );
+  filter: blur(10px);
+  opacity: var(--drop-halo-opacity);
+}
+
+/* Rich saturated translucent jewel bead */
+.dimple-drop-bead {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 1;
+  background:
+    radial-gradient(
+      circle at 50% 88%,
+      color-mix(in srgb, var(--dimple-tint) 82%, #ffffff 18%) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 46% 36%,
+      color-mix(in srgb, var(--dimple-tint) 94%, #ffffff 6%) 0%,
+      color-mix(in srgb, var(--dimple-tint) 92%, #000000 10%) 56%,
+      color-mix(in srgb, var(--dimple-tint) 62%, #000000 44%) 88%,
+      color-mix(in srgb, var(--dimple-tint) 46%, #000000 58%) 100%
+    );
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.34),
+    inset 0 -5px 9px color-mix(in srgb, var(--dimple-tint) 38%, rgba(0, 0, 0, 0.56)),
+    inset 0 0 0 0.75px color-mix(in srgb, var(--dimple-tint) 45%, rgba(255, 255, 255, 0.2)),
+    0 8px 18px -4px var(--drop-shadow-dark);
+}
+
+/* Single small sharp specular crescent near top-left */
+.dimple-drop-bead::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 9px;
+  width: 9px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  transform: rotate(-32deg);
+}
+
+/* Foreground icon layer strictly above all gradients and blur filters */
+.dimple-drop-icon {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+
+.dimple-drop-svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: var(--drop-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
+/* Unclipped interactive tab button layer so focus rings never clip */
+.dimple-tabs {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  height: 100%;
+  padding-inline: 34px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.dimple-tabs.is-dragging {
+  cursor: grabbing;
+}
+
+.dimple-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--icon-idle);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 999px;
+  transition: color 220ms ease;
+}
+
+.dimple-tab:hover:not(.is-active) {
+  color: var(--icon-hover);
+}
+
+.dimple-tab:focus-visible {
+  outline: 2px solid var(--dimple-tint);
+  outline-offset: 2px;
+}
+
+.dimple-icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  transition:
+    opacity 220ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease;
+}
+
+.dimple-tab:hover:not(.is-active) .dimple-icon {
+  transform: translate3d(0, -1px, 0) scale(1.06);
+}
+
+.dimple-tab.is-active .dimple-icon {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(0.6);
+}
+
+/* Active label tucked cleanly underneath the concave dip */
+.dimple-label {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translate3d(-50%, 6px, 0);
+  opacity: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  color: var(--label-color);
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--dimple-tint) 35%, transparent);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 380ms ease;
+}
+
+:root[data-theme="light"] .dimple-label {
+  text-shadow: none;
+}
+
+.dimple-tab.is-active .dimple-label {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+/* Responsive mobile layout */
+@media (max-width: 520px) {
+  :root {
+    --bar-height: 64px;
+    --bar-radius: 22px;
+    --drop-size: 42px;
+  }
+
+  .dimple-tabs {
+    padding-inline: 24px;
+  }
+
+  .dimple-drop-bead::before {
+    top: 4.5px;
+    left: 8px;
+    width: 8px;
+    height: 4px;
+  }
+
+  .dimple-drop-svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .dimple-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .dimple-label {
+    bottom: 9px;
+    font-size: 10.5px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .hero-layer {
+    transform: none;
+    filter: none;
+    transition: opacity 200ms ease;
+  }
+
+  .hero-layer.is-exiting {
+    transform: none;
+    filter: none;
+  }
+
+  .dimple-icon,
+  .dimple-label {
+    transition-property: opacity, color;
+  }
+}

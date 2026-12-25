@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>DIMPLE — Liquid Tab Bar</title>
+  <script>
+    try {
+      const saved = localStorage.getItem('dimple-theme');
+      const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+      document.documentElement.dataset.theme = theme;
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = theme;
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="dimple.css">
+  <script src="dimple.js" defer></script>
+</head>
+<body>
+  <div class="stage-glow" aria-hidden="true"></div>
+
+  <button
+    id="theme-toggle"
+    type="button"
+    class="theme-toggle"
+    aria-label="Switch to light mode"
+    title="Toggle theme"
+  >
+    <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"></path>
+    </svg>
+    <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z"></path>
+    </svg>
+  </button>
+
+  <main class="stage">
+    <section
+      class="hero"
+      id="dimple-panel"
+      role="tabpanel"
+      aria-labelledby="tab-home"
+      aria-live="polite"
+    >
+      <div class="hero-stage">
+        <div class="hero-layer is-active" data-hero-layer="a">
+          <p class="hero-pill">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span class="hero-count">01 / 05</span>
+          </p>
+          <h1 class="hero-title">Home</h1>
+          <p class="hero-subtitle">Everything new since yesterday</p>
+        </div>
+        <div class="hero-layer" data-hero-layer="b" aria-hidden="true">
+          <p class="hero-pill">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span class="hero-count">01 / 05</span>
+          </p>
+          <p class="hero-title" role="heading" aria-level="1">Home</p>
+          <p class="hero-subtitle">Everything new since yesterday</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="dimple-wrap">
+      <nav class="dimple" aria-label="Main">
+        <div class="dimple-ambient" aria-hidden="true"></div>
+
+        <div class="dimple-surface" aria-hidden="true">
+          <div class="dimple-inner-glow"></div>
+          <div class="dimple-surface-sheen"></div>
+        </div>
+
+        <svg class="dimple-svg" aria-hidden="true">
+          <defs>
+            <clipPath id="dimple-clip" clipPathUnits="userSpaceOnUse">
+              <path id="dimple-clip-path" d=""></path>
+            </clipPath>
+
+            <linearGradient id="dimple-rim-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop class="rim-stop-edge" offset="0%"></stop>
+              <stop class="rim-stop-peak" offset="14%"></stop>
+              <stop class="rim-stop-mid" offset="50%"></stop>
+              <stop class="rim-stop-peak" offset="86%"></stop>
+              <stop class="rim-stop-edge" offset="100%"></stop>
+            </linearGradient>
+
+            <linearGradient
+              id="dimple-rim-tint-grad"
+              gradientUnits="userSpaceOnUse"
+              x1="-32"
+              y1="0"
+              x2="198"
+              y2="0"
+            >
+              <stop class="rim-tint-edge" offset="0%"></stop>
+              <stop class="rim-tint-soft" offset="22%"></stop>
+              <stop class="rim-tint-core" offset="50%"></stop>
+              <stop class="rim-tint-soft" offset="78%"></stop>
+              <stop class="rim-tint-edge" offset="100%"></stop>
+            </linearGradient>
+
+            <linearGradient
+              id="dimple-bottom-tint-grad"
+              gradientUnits="userSpaceOnUse"
+              x1="-12"
+              y1="0"
+              x2="178"
+              y2="0"
+            >
+              <stop class="bottom-tint-edge" offset="0%"></stop>
+              <stop class="bottom-tint-core" offset="50%"></stop>
+              <stop class="bottom-tint-edge" offset="100%"></stop>
+            </linearGradient>
+          </defs>
+
+          <path class="dimple-outline" d=""></path>
+          <path class="dimple-rim" d="" stroke="url(#dimple-rim-grad)"></path>
+          <path class="dimple-rim-glow" d="" stroke="url(#dimple-rim-tint-grad)"></path>
+          <path class="dimple-rim-tint" d="" stroke="url(#dimple-rim-tint-grad)"></path>
+          <path class="dimple-bottom-rim" d="" stroke="url(#dimple-bottom-tint-grad)"></path>
+        </svg>
+
+        <div class="dimple-drop" aria-hidden="true">
+          <div class="dimple-drop-halo"></div>
+          <div class="dimple-drop-bead"></div>
+          <div class="dimple-drop-icon">
+            <svg class="dimple-drop-svg" viewBox="0 0 24 24" aria-hidden="true"></svg>
+          </div>
+        </div>
+
+        <div class="dimple-tabs" role="tablist" aria-label="Primary sections">
+          <button
+            id="tab-home"
+            class="dimple-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="dimple-panel"
+            tabindex="0"
+            data-id="home"
+            data-index="0"
+            data-tint="#ffb238"
+            data-title="Home"
+            data-subtitle="Everything new since yesterday"
+          >
+            <svg class="dimple-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.5 10.6 12 3.8l8.5 6.8"></path>
+              <path d="M6 9.2v9.3a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V9.2"></path>
+              <path d="M10 20v-5.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20"></path>
+            </svg>
+            <span class="dimple-label">Home</span>
+          </button>
+
+          <button
+            id="tab-explore"
+            class="dimple-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="dimple-panel"
+            tabindex="-1"
+            data-id="explore"
+            data-index="1"
+            data-tint="#2dd88c"
+            data-title="Explore"
+            data-subtitle="Trails, cafés and quiet corners"
+          >
+            <svg class="dimple-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5"></circle>
+              <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"></polygon>
+            </svg>
+            <span class="dimple-label">Explore</span>
+          </button>
+
+          <button
+            id="tab-inbox"
+            class="dimple-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="dimple-panel"
+            tabindex="-1"
+            data-id="inbox"
+            data-index="2"
+            data-tint="#ff5e5b"
+            data-title="Inbox"
+            data-subtitle="Two replies are waiting"
+          >
+            <svg class="dimple-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.2 13.2 6.4 6.2A1.8 1.8 0 0 1 8.1 5h7.8a1.8 1.8 0 0 1 1.7 1.2l2.2 7"></path>
+              <path d="M4 13.2h4.4a1.5 1.5 0 0 1 1.3.8 2.6 2.6 0 0 0 4.6 0 1.5 1.5 0 0 1 1.3-.8H20v4.8a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18v-4.8Z"></path>
+            </svg>
+            <span class="dimple-label">Inbox</span>
+          </button>
+
+          <button
+            id="tab-saved"
+            class="dimple-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="dimple-panel"
+            tabindex="-1"
+            data-id="saved"
+            data-index="3"
+            data-tint="#38bdf8"
+            data-title="Saved"
+            data-subtitle="Bookmarked ideas for later"
+          >
+            <svg class="dimple-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.8 4.2h10.4a1.3 1.3 0 0 1 1.3 1.3v14.3L12 15.8l-6.5 4V5.5a1.3 1.3 0 0 1 1.3-1.3Z"></path>
+            </svg>
+            <span class="dimple-label">Saved</span>
+          </button>
+
+          <button
+            id="tab-profile"
+            class="dimple-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="dimple-panel"
+            tabindex="-1"
+            data-id="profile"
+            data-index="4"
+            data-tint="#9b7bff"
+            data-title="Profile"
+            data-subtitle="Settings and activity"
+          >
+            <svg class="dimple-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8.4" r="3.6"></circle>
+              <path d="M5.2 19.6a6.8 6.8 0 0 1 13.6 0"></path>
+            </svg>
+            <span class="dimple-label">Profile</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
